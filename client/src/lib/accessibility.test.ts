@@ -179,7 +179,7 @@ describe("acessibilidade, segurança, SEO e modularização estrutural", () => {
     expect(serverApp).toContain("https://app.salastech.com.br");
     expect(vercelConfig).toContain("https://app.salastech.com.br");
     expect(htaccess).toContain("https://app.salastech.com.br");
-    expect(htaccess).toContain("ErrorDocument 404 /404.html");
+    expect(htaccess).toContain("ErrorDocument 404 /404/index.html");
     expect(htaccess).not.toContain("RewriteRule . /index.html [L]");
   });
 

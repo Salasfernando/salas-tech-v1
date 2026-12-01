@@ -1,6 +1,6 @@
 DirectoryIndex index.html
 DirectorySlash Off
-ErrorDocument 404 /404.html
+ErrorDocument 404 /404/index.html
 
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
