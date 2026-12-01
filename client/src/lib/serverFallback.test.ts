@@ -56,8 +56,8 @@ function requestApp(
   });
 }
 
-describe("Express 5 SPA fallback", () => {
-  it("serves index.html at root and deep client routes", async () => {
+describe("Express 5 prerendered routes", () => {
+  it("serves distinct generated routes and returns real 404 responses", async () => {
     const staticPath = fs.mkdtempSync(
       path.join(os.tmpdir(), "salas-tech-test-"),
     );
@@ -65,11 +65,31 @@ describe("Express 5 SPA fallback", () => {
       path.join(staticPath, "index.html"),
       '<div id="root">Salas Tech</div>',
     );
+    const projectPath = path.join(staticPath, "projetos", "lounge-odontologia");
+    fs.mkdirSync(projectPath, { recursive: true });
+    fs.writeFileSync(
+      path.join(projectPath, "index.html"),
+      "Lounge Odontologia",
+    );
+    fs.writeFileSync(
+      path.join(staticPath, "404.html"),
+      "Página não encontrada",
+    );
     const app = createApp(staticPath);
     const root = await requestApp(app, "/");
     const deepRoute = await requestApp(app, "/projetos/lounge-odontologia");
     expect(root.status).toBe(200);
     expect(deepRoute.status).toBe(200);
-    expect(deepRoute.text).toContain("Salas Tech");
+    expect(deepRoute.text).toContain("Lounge Odontologia");
+    for (const missing of [
+      "/rota-inexistente",
+      "/404",
+      "/404.html",
+      "/assets/missing.png",
+    ]) {
+      const response = await requestApp(app, missing);
+      expect(response.status).toBe(404);
+      expect(response.text).toContain("Página não encontrada");
+    }
   });
 });

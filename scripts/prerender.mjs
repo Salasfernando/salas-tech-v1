@@ -120,6 +120,13 @@ function applySeoToTemplate(template, route, html, seo) {
     out = out.replace("</head>", `    ${headAdditions}\n  </head>`);
   }
 
+  // React adds image preloads during SSR. Small brand marks are discovered in
+  // the HTML already, and below-the-fold marks should not compete with content.
+  html = html.replace(
+    /<link\s+rel="preload"\s+as="image"\s+href="\/assets\/salas-tech-mark-(?:192|512)\.png"\s*\/?\s*>/g,
+    "",
+  );
+
   out = out.replace(
     /<div id="root"><\/div>/i,
     `<div id="root" data-prerendered="true" data-path="${escapeAttr(route)}">${html}</div>`,
@@ -140,7 +147,9 @@ function stripTagsToText(html) {
 async function run() {
   const templatePath = path.resolve(distDir, "index.html");
   if (!fs.existsSync(templatePath)) {
-    throw new Error(`Template não encontrado em ${templatePath}. Execute vite build antes.`);
+    throw new Error(
+      `Template não encontrado em ${templatePath}. Execute vite build antes.`,
+    );
   }
   const template = fs.readFileSync(templatePath, "utf8");
 
@@ -192,21 +201,40 @@ async function run() {
       const renderedHtml = applySeoToTemplate(template, route, html, seo);
 
       if (route === "/") {
-        fs.writeFileSync(path.resolve(distDir, "index.html"), renderedHtml, "utf8");
+        fs.writeFileSync(
+          path.resolve(distDir, "index.html"),
+          renderedHtml,
+          "utf8",
+        );
       } else if (route === "/404") {
-        fs.writeFileSync(path.resolve(distDir, "404.html"), renderedHtml, "utf8");
+        fs.writeFileSync(
+          path.resolve(distDir, "404.html"),
+          renderedHtml,
+          "utf8",
+        );
         const dir404 = path.resolve(distDir, "404");
         fs.mkdirSync(dir404, { recursive: true });
-        fs.writeFileSync(path.resolve(dir404, "index.html"), renderedHtml, "utf8");
+        fs.writeFileSync(
+          path.resolve(dir404, "index.html"),
+          renderedHtml,
+          "utf8",
+        );
       } else {
         const cleanRoute = route.replace(/^\/+/, "");
         const targetDir = path.resolve(distDir, cleanRoute);
         fs.mkdirSync(targetDir, { recursive: true });
-        fs.writeFileSync(path.resolve(targetDir, "index.html"), renderedHtml, "utf8");
+        fs.writeFileSync(
+          path.resolve(targetDir, "index.html"),
+          renderedHtml,
+          "utf8",
+        );
       }
     }
 
-    const homeHtml = fs.readFileSync(path.resolve(distDir, "index.html"), "utf8");
+    const homeHtml = fs.readFileSync(
+      path.resolve(distDir, "index.html"),
+      "utf8",
+    );
     const homeText = stripTagsToText(homeHtml);
     const ratio = ((homeText.length / homeHtml.length) * 100).toFixed(1);
     console.log(

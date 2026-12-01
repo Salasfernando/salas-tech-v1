@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import fs from "node:fs";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -19,9 +20,7 @@ const contentSecurityPolicy = [
   "upgrade-insecure-requests",
 ].join("; ");
 
-export function createApp(
-  staticPath = path.resolve(process.cwd(), "dist", "public"),
-) {
+export function createApp(staticPath = path.resolve(process.cwd(), "dist")) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -43,11 +42,41 @@ export function createApp(
     next();
   });
 
-  app.use(express.static(staticPath));
+  app.use((req, res, next) => {
+    if (req.hostname.toLowerCase() === "salastech.com.br") {
+      return res.redirect(
+        301,
+        `https://www.salastech.com.br${req.originalUrl}`,
+      );
+    }
+    next();
+  });
+  app.get(["/contato", "/contato/"], (_req, res) =>
+    res.redirect(301, "/cartao"),
+  );
 
-  // Express 5 exige um parâmetro nomeado no wildcard; a forma com chaves também cobre "/".
-  app.get("/{*splat}", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  const notFound = (_req: express.Request, res: express.Response) => {
+    const errorPage = path.join(staticPath, "404.html");
+    if (fs.existsSync(errorPage)) return res.status(404).sendFile(errorPage);
+    return res.status(404).send("Not Found");
+  };
+  app.get(["/404", "/404/", "/404.html"], notFound);
+  app.use(express.static(staticPath, { redirect: false }));
+
+  // Only serve generated routes; unknown URLs must retain their 404 status.
+  app.get("/{*splat}", (req, res) => {
+    let decodedPath: string;
+    try {
+      decodedPath = decodeURIComponent(req.path);
+    } catch {
+      return notFound(req, res);
+    }
+    const root = path.resolve(staticPath);
+    const routeFile = path.resolve(root, `.${decodedPath}`, "index.html");
+    if (routeFile.startsWith(root + path.sep) && fs.existsSync(routeFile)) {
+      return res.sendFile(routeFile);
+    }
+    return notFound(req, res);
   });
 
   return app;

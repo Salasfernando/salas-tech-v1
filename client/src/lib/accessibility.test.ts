@@ -179,7 +179,8 @@ describe("acessibilidade, segurança, SEO e modularização estrutural", () => {
     expect(serverApp).toContain("https://app.salastech.com.br");
     expect(vercelConfig).toContain("https://app.salastech.com.br");
     expect(htaccess).toContain("https://app.salastech.com.br");
-    expect(htaccess).toContain("RewriteRule . /index.html [L]");
+    expect(htaccess).toContain("ErrorDocument 404 /404.html");
+    expect(htaccess).not.toContain("RewriteRule . /index.html [L]");
   });
 
   test("todos os assets locais referenciados no código e SeoHead existem em client/public/assets", () => {

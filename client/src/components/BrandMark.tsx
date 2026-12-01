@@ -10,6 +10,9 @@ export default function BrandMark({ small = false }: { small?: boolean }) {
       alt=""
       aria-hidden="true"
       decoding="async"
+      width={small ? 192 : 512}
+      height={small ? 192 : 512}
+      loading={small ? "eager" : "lazy"}
     />
   );
 }
