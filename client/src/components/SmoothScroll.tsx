@@ -79,6 +79,8 @@ export default function SmoothScroll() {
       stopActiveScroll();
     };
 
+    // Cancel native navigation, but let React handlers (such as closing the
+    // mobile menu) receive the click after this capture-phase listener.
     const handleClick = (event: MouseEvent) => {
       const source = event.target as Element | null;
       const link = source?.closest<HTMLAnchorElement>("a[href]");
@@ -118,7 +120,6 @@ export default function SmoothScroll() {
           // if the target only exists on "/", navigate to "/"!
           if (pathPart === "/") {
             event.preventDefault();
-            event.stopPropagation();
             pendingHashRef.current = hashPart;
             navigate("/");
           }
@@ -129,14 +130,12 @@ export default function SmoothScroll() {
         // if the link explicitly points to "/#servicos" rather than "#servicos"
         if (currentPath !== "/" && pathPart === "/") {
           event.preventDefault();
-          event.stopPropagation();
           pendingHashRef.current = hashPart;
           navigate("/");
           return;
         }
 
         event.preventDefault();
-        event.stopPropagation();
 
         const nextUrl =
           currentPath === "/" ? `/${hashPart}` : `${currentPath}${hashPart}`;
@@ -147,7 +146,6 @@ export default function SmoothScroll() {
 
       // Case B: Cross-route hash navigation (e.g. clicking "/#servicos", "/#projetos", "/#sobre" from "/processo")
       event.preventDefault();
-      event.stopPropagation();
       pendingHashRef.current = hashPart;
       navigate(targetPath);
     };
