@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "br.com.salastech/portfolio",
+  "version": "1.0.0",
+  "title": "Salas Tech — Full Stack & Automação",
+  "description": "Portfólio, serviços de engenharia Full Stack e automação, estudos de caso em produção, notas técnicas e canais oficiais de contato da Salas Tech.",
+  "websiteUrl": "https://www.salastech.com.br/",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "salas-tech",
+    "title": "Salas Tech — Full Stack & Automação",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.salastech.com.br/"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.salastech.com.br/llms.txt"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.salastech.com.br/llms.txt",
+      "supportedProtocolVersions": ["2025-11-25"]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://www.salastech.com.br/llms.txt",
+      "name": "llms-txt",
+      "description": "Resumo estruturado da Salas Tech, serviços, projetos e notas técnicas para agentes de IA.",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.salastech.com.br/index.md",
+      "name": "homepage-markdown",
+      "description": "Representação em Markdown da página inicial da Salas Tech (PT-BR).",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://www.salastech.com.br/en/index.md",
+      "name": "homepage-markdown-en",
+      "description": "Markdown representation of the Salas Tech English homepage.",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

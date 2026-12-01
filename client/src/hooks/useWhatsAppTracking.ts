@@ -53,35 +53,9 @@ export function useWhatsAppTracking(
   phone: string = WHATSAPP_PHONE, // Telefone da Salas Tech
   defaultMsg: string = WHATSAPP_DEFAULT_MESSAGE,
 ) {
-  const getInitialLink = () => {
-    if (typeof window === "undefined") {
-      return buildWhatsAppLink(phone, defaultMsg, "site");
-    }
-
-    const search = window.location.search;
-    const referrer =
-      typeof document !== "undefined" ? document.referrer || "" : "";
-    let storedSource: string | null = null;
-    try {
-      storedSource = sessionStorage.getItem("st_lead_source");
-    } catch {
-      // sessionStorage pode ser inacessível em modo privado estrito
-    }
-
-    const source = resolveLeadSource(search, referrer, storedSource);
-
-    try {
-      if (source !== "site") {
-        sessionStorage.setItem("st_lead_source", source);
-      }
-    } catch {
-      // ignore
-    }
-
-    return buildWhatsAppLink(phone, defaultMsg, source);
-  };
-
-  const [waLink, setWaLink] = useState<string>(getInitialLink);
+  const [waLink, setWaLink] = useState<string>(() =>
+    buildWhatsAppLink(phone, defaultMsg, "site"),
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;

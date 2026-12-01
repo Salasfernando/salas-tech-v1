@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Suspense, useEffect } from "react";
-import { Route, Switch, useLocation } from "wouter";
+import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -58,6 +58,7 @@ function Router() {
         <Route path="/curriculo" component={Resume} />
         <Route path="/en/curriculo" component={EnglishResume} />
         <Route path="/cartao" component={DigitalCard} />
+        <Route path="/contato" component={DigitalCard} />
         <Route path="/notas/:slug" component={ArticleDetail} />
         <Route path="/notas" component={NotesArchive} />
         <Route path="/manutencao" component={Maintenance} />
@@ -73,12 +74,12 @@ function Router() {
   );
 }
 
-export default function App() {
+export default function App({ ssrPath }: { ssrPath?: string } = {}) {
   useEffect(() => {
     initGoogleAnalytics();
   }, []);
 
-  return (
+  const appTree = (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
@@ -92,5 +93,11 @@ export default function App() {
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
+  );
+
+  return ssrPath ? (
+    <WouterRouter ssrPath={ssrPath}>{appTree}</WouterRouter>
+  ) : (
+    appTree
   );
 }

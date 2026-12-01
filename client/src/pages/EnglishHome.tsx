@@ -19,8 +19,13 @@ import { englishProjects } from "@/data/projects";
 import { englishServices } from "@/data/servicesDetail";
 import { techStackEn } from "@/data/stack";
 import { trackEvent } from "@/lib/analytics";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_PHONE,
+} from "@/lib/contact";
 import { useWhatsAppTracking } from "@/hooks/useWhatsAppTracking";
+import { buildEnglishHomeJsonLd } from "@/lib/structuredData";
 
 const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
 
@@ -30,7 +35,11 @@ export default function EnglishHome() {
     "Hello! I'd like to learn more about Salas Tech solutions.",
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -40,21 +49,7 @@ export default function EnglishHome() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Salas Tech",
-    description:
-      "Full Stack development and automation for websites, web products, systems and operations.",
-    url: `${siteUrl}/en`,
-    email: CONTACT_EMAIL,
-    telephone: "+55 61 98103-3420",
-    sameAs: [
-      "https://github.com/Salasfernando",
-      "https://www.linkedin.com/in/salas-fernando",
-      "https://www.instagram.com/salas_tech",
-    ],
-  };
+  const jsonLd = buildEnglishHomeJsonLd(siteUrl);
 
   return (
     <>
@@ -159,11 +154,15 @@ export default function EnglishHome() {
                 </a>
               </div>
             </div>
-            <Suspense
-              fallback={<div className="hero-visual" aria-hidden="true" />}
-            >
-              <NetworkScene3D />
-            </Suspense>
+            {mounted ? (
+              <Suspense
+                fallback={<div className="hero-visual" aria-hidden="true" />}
+              >
+                <NetworkScene3D />
+              </Suspense>
+            ) : (
+              <div className="hero-visual" aria-hidden="true" />
+            )}
             <div className="hero-meta">
               <span>01 — SALAS TECH</span>
               <span>BRASÍLIA · BRAZIL</span>
@@ -500,7 +499,8 @@ export default function EnglishHome() {
             </div>
             <div className="contact-bottom">
               <span>Taguatinga, Brasília–DF, Brazil</span>
-              <span>{CONTACT_EMAIL}</span>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <a href={`tel:+${WHATSAPP_PHONE}`}>{WHATSAPP_NUMBER}</a>
               <span>SINCE 2023</span>
             </div>
           </section>

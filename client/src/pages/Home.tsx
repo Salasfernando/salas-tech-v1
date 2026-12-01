@@ -24,19 +24,28 @@ import { homeProjects } from "@/data/projects";
 import { techStackPt } from "@/data/stack";
 import { trackEvent } from "@/lib/analytics";
 import { articles } from "@/lib/articles";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_PHONE,
+} from "@/lib/contact";
 import { useWhatsAppTracking } from "@/hooks/useWhatsAppTracking";
 import { filterArticles, type NoteFilter } from "@/lib/noteFilters";
 import { services } from "@/lib/services";
+import { buildHomeJsonLd } from "@/lib/structuredData";
 
 const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
 
 export default function Home() {
   const waLink = useWhatsAppTracking();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [activeNoteFilter, setActiveNoteFilter] = useState<NoteFilter>("Todas");
 
   const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -50,31 +59,7 @@ export default function Home() {
     0,
     4,
   );
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        name: "Salas Tech",
-        description:
-          "Full Stack e automação para sites, produtos web, sistemas e operações.",
-        url: siteUrl,
-        email: CONTACT_EMAIL,
-        telephone: "+55 61 98103-3420",
-        sameAs: [
-          "https://github.com/Salasfernando",
-          "https://www.linkedin.com/in/salas-fernando",
-          "https://www.instagram.com/salas_tech",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        name: "Salas Tech",
-        url: siteUrl,
-        inLanguage: "pt-BR",
-      },
-    ],
-  };
+  const jsonLd = buildHomeJsonLd(siteUrl);
 
   return (
     <>
@@ -186,11 +171,15 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <Suspense
-              fallback={<div className="hero-visual" aria-hidden="true" />}
-            >
-              <NetworkScene3D />
-            </Suspense>
+            {mounted ? (
+              <Suspense
+                fallback={<div className="hero-visual" aria-hidden="true" />}
+              >
+                <NetworkScene3D />
+              </Suspense>
+            ) : (
+              <div className="hero-visual" aria-hidden="true" />
+            )}
             <div className="hero-meta">
               <span>01 — SALAS TECH</span>
               <span>
@@ -544,7 +533,7 @@ export default function Home() {
               ))}
             </div>
             <motion.div layout className="articles-list">
-              <AnimatePresence mode="popLayout">
+              <AnimatePresence initial={false} mode="popLayout">
                 {filteredHomeArticles.map((article) => (
                   <motion.div
                     key={article.slug}
@@ -640,7 +629,8 @@ export default function Home() {
               <span>
                 <MapPin size={14} /> Taguatinga, Brasília–DF
               </span>
-              <span>{CONTACT_EMAIL}</span>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <a href={`tel:+${WHATSAPP_PHONE}`}>{WHATSAPP_NUMBER}</a>
               <span>DESDE 2023</span>
             </div>
           </section>

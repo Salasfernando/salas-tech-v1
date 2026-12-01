@@ -18,21 +18,24 @@ export default function SiteFooter({
           {isEn ? (
             <>
               <Link href="/">Português</Link>
+              <Link href="/empresa">About us</Link>
               <Link href="/en/curriculo">Résumé</Link>
+              <Link href="/contato">Contact</Link>
               <Link href="/cartao">Digital card</Link>
               <Link href="/marca">Brand assets</Link>
-              <Link href="/privacidade">Privacy</Link>
-              <Link href="/termos-de-uso">Terms</Link>
+              <Link href="/privacidade">Privacy Policy</Link>
+              <Link href="/termos-de-uso">Terms of Use</Link>
             </>
           ) : (
             <>
-              <Link href="/empresa">Empresa</Link>
+              <Link href="/empresa">Sobre nós</Link>
               <Link href="/processo">Processo</Link>
               <Link href="/curriculo">Currículo</Link>
+              <Link href="/contato">Contato</Link>
               <Link href="/cartao">Cartão digital</Link>
               <Link href="/marca">Materiais da marca</Link>
-              <Link href="/privacidade">Privacidade</Link>
-              <Link href="/termos-de-uso">Termos de uso</Link>
+              <Link href="/privacidade">Política de Privacidade</Link>
+              <Link href="/termos-de-uso">Termos de Uso</Link>
             </>
           )}
           <a

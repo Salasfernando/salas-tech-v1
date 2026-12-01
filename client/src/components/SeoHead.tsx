@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 
-type SeoProps = {
+export type SeoProps = {
   title: string;
   description: string;
   path: string;
@@ -10,6 +10,12 @@ type SeoProps = {
   imageAlt?: string;
   noIndex?: boolean;
 };
+
+export type CapturedSeo = Required<SeoProps>;
+
+export const SeoCollectorContext = createContext<{
+  capture: (meta: CapturedSeo) => void;
+} | null>(null);
 
 const siteUrl = import.meta.env.VITE_SITE_URL || "https://www.salastech.com.br";
 const defaultOgImage = `${siteUrl}/assets/logo%2Bsalastech.png`;
@@ -58,6 +64,20 @@ export default function SeoHead({
   imageAlt = "Assinatura oficial da Salas Tech — Full Stack & Automação",
   noIndex = false,
 }: SeoProps) {
+  const collector = useContext(SeoCollectorContext);
+  if (collector) {
+    collector.capture({
+      title,
+      description,
+      path,
+      type,
+      jsonLd,
+      image,
+      imageAlt,
+      noIndex,
+    });
+  }
+
   useEffect(() => {
     const canonical = `${siteUrl}${path}`;
     const lang = path.startsWith("/en") ? "en" : "pt-BR";
