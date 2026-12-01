@@ -6,7 +6,7 @@ import {
   Copy,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRoute } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
@@ -24,14 +24,49 @@ export default function ArticleDetail() {
   const [copied, setCopied] = useState(false);
   const [noteCopied, setNoteCopied] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
+  const codeDialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!codeOpen) return;
+    const dialog = codeDialogRef.current;
+    if (!codeOpen || !dialog) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const controls = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    const focusFirst = () =>
+      (controls()[0] || dialog).focus({ preventScroll: true });
+    focusFirst();
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setCodeOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setCodeOpen(false);
+      } else if (event.key === "Tab") {
+        const items = controls();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || (event.shiftKey && document.activeElement === first)) {
+          event.preventDefault();
+          (last || dialog).focus({ preventScroll: true });
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+      }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const keepFocusInside = (event: FocusEvent) => {
+      if (event.target instanceof Node && !dialog.contains(event.target))
+        focusFirst();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("focusin", keepFocusInside);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("focusin", keepFocusInside);
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    };
   }, [codeOpen]);
 
   if (!hasNote) {
@@ -206,6 +241,8 @@ export default function ArticleDetail() {
                   }}
                 >
                   <motion.section
+                    ref={codeDialogRef}
+                    tabIndex={-1}
                     className="code-modal"
                     role="dialog"
                     aria-modal="true"
