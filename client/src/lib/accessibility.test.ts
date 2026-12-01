@@ -149,13 +149,17 @@ describe("acessibilidade, segurança, SEO e modularização estrutural", () => {
     );
   });
 
-  test("headers de segurança em server/app.ts e vercel.json estão sincronizados", () => {
+  test("headers de segurança em server/app.ts, vercel.json e client/public/.htaccess estão sincronizados", () => {
     const serverApp = fs.readFileSync(
       path.resolve(process.cwd(), "server/app.ts"),
       "utf8",
     );
     const vercelConfig = fs.readFileSync(
       path.resolve(process.cwd(), "vercel.json"),
+      "utf8",
+    );
+    const htaccess = fs.readFileSync(
+      path.resolve(process.cwd(), "client/public/.htaccess"),
       "utf8",
     );
     for (const header of [
@@ -170,9 +174,12 @@ describe("acessibilidade, segurança, SEO e modularização estrutural", () => {
     ]) {
       expect(serverApp).toContain(header);
       expect(vercelConfig).toContain(header);
+      expect(htaccess).toContain(header);
     }
     expect(serverApp).toContain("https://app.salastech.com.br");
     expect(vercelConfig).toContain("https://app.salastech.com.br");
+    expect(htaccess).toContain("https://app.salastech.com.br");
+    expect(htaccess).toContain("RewriteRule . /index.html [L]");
   });
 
   test("todos os assets locais referenciados no código e SeoHead existem em client/public/assets", () => {
