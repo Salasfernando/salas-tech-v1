@@ -18,9 +18,23 @@ export default defineConfig({
     chunkSizeWarningLimit: 550,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "wouter"],
-          motion: ["gsap", "framer-motion"],
+        // Function form so subpath imports (react-dom/client, gsap/ScrollTrigger,
+        // motion-dom) land in the intended long-lived vendor chunks.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (
+            /[\\/]node_modules[\\/](react|react-dom|scheduler|wouter)[\\/]/.test(
+              id,
+            )
+          )
+            return "vendor";
+          if (
+            /[\\/]node_modules[\\/](gsap|framer-motion|motion-dom|motion-utils)[\\/]/.test(
+              id,
+            )
+          )
+            return "motion";
+          return undefined;
         },
       },
     },

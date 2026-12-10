@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { Link, useRoute } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { publishedProjects } from "@/data/projects";
 import { serviceDetails, serviceSteps } from "@/data/servicesDetail";
@@ -29,15 +30,22 @@ export default function ServiceDetail() {
     undefined,
     `Olá! Gostaria de conversar sobre o serviço de ${service.title} da Salas Tech.`,
   );
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    serviceType: service.title,
-    description: detail.lead,
-    url: `${siteUrl}${path}`,
-    provider: { "@type": "Organization", name: "Salas Tech", url: siteUrl },
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@type": "Service",
+      name: service.title,
+      serviceType: service.title,
+      description: detail.lead,
+      url: `${siteUrl}${path}`,
+      areaServed: "BR",
+      provider: { "@id": `${siteUrl}/#organization` },
+    },
+    [
+      { name: "Serviços", path: "/#servicos" },
+      { name: service.title, path },
+    ],
+  );
 
   return (
     <>

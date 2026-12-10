@@ -4,14 +4,14 @@
 
 # Salas Tech - Site Institucional 🚀
 
-[![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://salas-tech-v1.vercel.app)
+[![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://www.salastech.com.br)
 [![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E)]()
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)]()
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)]()
 
 Repositório oficial do site institucional e portfólio da **Salas Tech**. Desenvolvido para apresentar soluções em tecnologia, destacar projetos concluídos e facilitar o contato com clientes.
 
-🔗 **Acesse o site ao vivo:** [https://salas-tech-v1.vercel.app](https://salas-tech-v1.vercel.app)
+🔗 **Acesse o site ao vivo:** [https://www.salastech.com.br](https://www.salastech.com.br)
 
 ---
 
@@ -76,7 +76,7 @@ O aplicativo estará disponível no seu navegador, geralmente no endereço: `htt
 **Fernando Salas Ferreira**  
 *Desenvolvedor Full-Stack e Fundador da Salas Tech*
 
-* 🌐 [Site Oficial](https://salas-tech-v1.vercel.app)
+* 🌐 [Site Oficial](https://www.salastech.com.br)
 * 💼 [LinkedIn](https://linkedin.com/in/salas-fernando)
 * 🐱 [GitHub](https://github.com/Salasfernando)
 

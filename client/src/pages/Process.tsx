@@ -11,6 +11,7 @@ import {
 import { lazy, Suspense } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { processPrinciples, processStepsDetail } from "@/data/process";
 import { trackEvent } from "@/lib/analytics";
@@ -20,19 +21,23 @@ const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
 
 export default function Process() {
   const waLink = useWhatsAppTracking();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "Processo de desenvolvimento da Salas Tech",
-    description: "Da descoberta à evolução de produtos digitais.",
-    url: `${siteUrl}/processo`,
-    step: processStepsDetail.map(([name, , title, text]) => ({
-      "@type": "HowToStep",
-      position: name,
-      name: title,
-      text,
-    })),
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "Processo de desenvolvimento da Salas Tech",
+      description: "Da descoberta à evolução de produtos digitais.",
+      url: `${siteUrl}/processo`,
+      step: processStepsDetail.map(([name, , title, text]) => ({
+        "@type": "HowToStep",
+        position: name,
+        name: title,
+        text,
+      })),
+    },
+    [{ name: "Processo", path: "/processo" }],
+  );
 
   return (
     <>

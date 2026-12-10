@@ -1,17 +1,22 @@
 import { ArrowDownToLine, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { brandAssetsList } from "@/data/brandAssets";
 
 export default function BrandAssets() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Materiais da marca — Salas Tech",
-    url: `${siteUrl}/marca`,
-    inLanguage: "pt-BR",
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Materiais da marca — Salas Tech",
+      url: `${siteUrl}/marca`,
+      inLanguage: "pt-BR",
+    },
+    [{ name: "Marca", path: "/marca" }],
+  );
 
   return (
     <>

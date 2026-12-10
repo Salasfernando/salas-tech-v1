@@ -10,11 +10,12 @@ import {
 import { lazy, Suspense } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { companyProcessSteps } from "@/data/process";
 import { companyCoreStack } from "@/data/stack";
 import { trackEvent } from "@/lib/analytics";
-import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/lib/contact";
+import { CONTACT_EMAIL, TELEPHONE_E164 } from "@/lib/contact";
 import { useWhatsAppTracking } from "@/hooks/useWhatsAppTracking";
 import { services } from "@/lib/services";
 
@@ -22,31 +23,37 @@ const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
 
 export default function Company() {
   const waLink = useWhatsAppTracking();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Salas Tech",
-    description:
-      "Desenvolvimento Full Stack e automação para sites, produtos web e sistemas.",
-    url: `${siteUrl}/empresa`,
-    email: CONTACT_EMAIL,
-    telephone: WHATSAPP_NUMBER,
-    sameAs: [
-      "https://github.com/Salasfernando",
-      "https://www.linkedin.com/in/salas-fernando",
-      "https://www.instagram.com/salas_tech",
-    ],
-    knowsAbout: [
-      "Sites institucionais",
-      "Produtos web",
-      "Sistemas",
-      "Automação",
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-    ],
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Salas Tech",
+      description:
+        "Desenvolvimento Full Stack e automação para sites, produtos web e sistemas.",
+      url: siteUrl,
+      mainEntityOfPage: `${siteUrl}/empresa`,
+      email: CONTACT_EMAIL,
+      telephone: TELEPHONE_E164,
+      sameAs: [
+        "https://github.com/Salasfernando",
+        "https://www.linkedin.com/in/salas-fernando",
+        "https://www.instagram.com/salas_tech",
+      ],
+      knowsAbout: [
+        "Sites institucionais",
+        "Produtos web",
+        "Sistemas",
+        "Automação",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+      ],
+    },
+    [{ name: "Empresa", path: "/empresa" }],
+  );
 
   return (
     <>
