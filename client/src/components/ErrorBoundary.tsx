@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { AlertTriangle, Home, RotateCcw } from "lucide-react";
 import { Component, ReactNode } from "react";
 
@@ -54,7 +53,7 @@ class ErrorBoundary extends Component<Props, State> {
 
             <button
               onClick={() => window.location.reload()}
-              className={cn("button button--primary")}
+              className="button button--primary"
             >
               <RotateCcw size={16} /> Recarregar página
             </button>

@@ -3,10 +3,17 @@
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/contato",
+      "destination": "/cartao",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "salastech.com.br" }],
+      "destination": "https://www.salastech.com.br/:path*",
+      "permanent": true
     }
   ],
   "headers": [

@@ -15,6 +15,7 @@ import {
 import { lazy, Suspense } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import {
   cvUrl,
@@ -32,23 +33,27 @@ const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
 
 export default function Resume() {
   const waLink = useWhatsAppTracking();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: "Currículo de Fernando Salas Ferreira",
-    url: `${siteUrl}/curriculo`,
-    mainEntity: {
-      "@type": "Person",
-      name: "Fernando Salas Ferreira",
-      jobTitle: "Proprietário e Desenvolvedor Full Stack",
-      worksFor: { "@type": "Organization", name: "Salas Tech" },
-      email: CONTACT_EMAIL,
-      sameAs: [
-        "https://github.com/Salasfernando",
-        "https://www.linkedin.com/in/salas-fernando",
-      ],
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: "Currículo de Fernando Salas Ferreira",
+      url: `${siteUrl}/curriculo`,
+      mainEntity: {
+        "@type": "Person",
+        name: "Fernando Salas Ferreira",
+        jobTitle: "Proprietário e Desenvolvedor Full Stack",
+        worksFor: { "@type": "Organization", name: "Salas Tech" },
+        email: CONTACT_EMAIL,
+        sameAs: [
+          "https://github.com/Salasfernando",
+          "https://www.linkedin.com/in/salas-fernando",
+        ],
+      },
     },
-  };
+    [{ name: "Currículo", path: "/curriculo" }],
+  );
 
   return (
     <>

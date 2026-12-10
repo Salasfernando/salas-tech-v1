@@ -1,19 +1,24 @@
 import { ArrowLeft, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { termsSections } from "@/data/legal";
 import { WHATSAPP_URL } from "@/lib/contact";
 
 export default function Terms() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Termos de Uso Salas Tech",
-    url: `${siteUrl}/termos-de-uso`,
-    inLanguage: "pt-BR",
-    dateModified: "2026-10-13",
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Termos de Uso Salas Tech",
+      url: `${siteUrl}/termos-de-uso`,
+      inLanguage: "pt-BR",
+      dateModified: "2026-10-13",
+    },
+    [{ name: "Termos de Uso", path: "/termos-de-uso" }],
+  );
 
   return (
     <>

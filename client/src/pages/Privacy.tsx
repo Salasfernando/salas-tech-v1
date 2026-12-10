@@ -1,19 +1,24 @@
 import { ArrowLeft, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { privacySections } from "@/data/legal";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/contact";
 
 export default function Privacy() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Política de Privacidade Salas Tech",
-    url: `${siteUrl}/privacidade`,
-    inLanguage: "pt-BR",
-    dateModified: "2026-10-13",
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Política de Privacidade Salas Tech",
+      url: `${siteUrl}/privacidade`,
+      inLanguage: "pt-BR",
+      dateModified: "2026-10-13",
+    },
+    [{ name: "Política de Privacidade", path: "/privacidade" }],
+  );
 
   return (
     <>

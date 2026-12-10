@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { digitalCardAssets } from "@/data/brandAssets";
 import { trackEvent } from "@/lib/analytics";
@@ -18,19 +19,23 @@ import { useWhatsAppTracking } from "@/hooks/useWhatsAppTracking";
 export default function DigitalCard() {
   const waLink = useWhatsAppTracking();
   const { mark, cardAsset, cardPreview, qrAsset } = digitalCardAssets;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: "Cartão Digital — Fernando Salas | Salas Tech",
-    url: `${siteUrl}/cartao`,
-    mainEntity: {
-      "@type": "Person",
-      name: "Fernando Salas Ferreira",
-      jobTitle: "Proprietário e Desenvolvedor Full Stack",
-      worksFor: { "@type": "Organization", name: "Salas Tech", url: siteUrl },
-      email: CONTACT_EMAIL,
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: "Cartão Digital — Fernando Salas | Salas Tech",
+      url: `${siteUrl}/cartao`,
+      mainEntity: {
+        "@type": "Person",
+        name: "Fernando Salas Ferreira",
+        jobTitle: "Proprietário e Desenvolvedor Full Stack",
+        worksFor: { "@type": "Organization", name: "Salas Tech", url: siteUrl },
+        email: CONTACT_EMAIL,
+      },
     },
-  };
+    [{ name: "Cartão digital", path: "/cartao" }],
+  );
 
   return (
     <>

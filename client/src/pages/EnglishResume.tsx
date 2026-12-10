@@ -15,6 +15,7 @@ import {
 import { lazy, Suspense } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import {
   cvUrl,
@@ -35,24 +36,29 @@ export default function EnglishResume() {
     undefined,
     "Hello! I'd like to talk to Fernando Salas (Salas Tech).",
   );
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: "Fernando Salas Ferreira Résumé",
-    url: `${siteUrl}/en/curriculo`,
-    mainEntity: {
-      "@type": "Person",
-      name: "Fernando Salas Ferreira",
-      jobTitle: "Founder and Full Stack Developer",
-      worksFor: { "@type": "Organization", name: "Salas Tech" },
-      email: CONTACT_EMAIL,
-      sameAs: [
-        "https://github.com/Salasfernando",
-        "https://www.linkedin.com/in/salas-fernando",
-      ],
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      name: "Fernando Salas Ferreira Résumé",
+      url: `${siteUrl}/en/curriculo`,
+      mainEntity: {
+        "@type": "Person",
+        name: "Fernando Salas Ferreira",
+        jobTitle: "Founder and Full Stack Developer",
+        worksFor: { "@type": "Organization", name: "Salas Tech" },
+        email: CONTACT_EMAIL,
+        sameAs: [
+          "https://github.com/Salasfernando",
+          "https://www.linkedin.com/in/salas-fernando",
+        ],
+      },
+      inLanguage: "en",
     },
-    inLanguage: "en",
-  };
+    [{ name: "Résumé", path: "/en/curriculo" }],
+    { name: "Home", path: "/en" },
+  );
 
   return (
     <>

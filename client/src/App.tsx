@@ -1,5 +1,3 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Suspense, useEffect } from "react";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -82,15 +80,12 @@ export default function App({ ssrPath }: { ssrPath?: string } = {}) {
   const appTree = (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
-        <TooltipProvider>
-          <Toaster />
-          <Suspense fallback={<RouteLoading />}>
-            <Router />
-          </Suspense>
-          <WhatsAppFloat />
-          <ScrollEffects />
-          <SmoothScroll />
-        </TooltipProvider>
+        <Suspense fallback={<RouteLoading />}>
+          <Router />
+        </Suspense>
+        <WhatsAppFloat />
+        <ScrollEffects />
+        <SmoothScroll />
       </ThemeProvider>
     </ErrorBoundary>
   );

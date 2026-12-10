@@ -109,10 +109,10 @@ function applySeoToTemplate(template, route, html, seo) {
     out = setOrReplaceCanonical(out, canonical);
 
     const hreflangs = buildHreflangLinks(seoPath, canonical);
-    const jsonLdPayload = JSON.stringify({
-      ...seo.jsonLd,
-      url: canonical,
-    }).replace(/</g, "\\u003c");
+    // A @graph wrapper is not an entity, so only top-level nodes get the URL.
+    const jsonLdPayload = JSON.stringify(
+      seo.jsonLd["@graph"] ? seo.jsonLd : { ...seo.jsonLd, url: canonical },
+    ).replace(/</g, "\\u003c");
     const headAdditions = [
       ...hreflangs,
       `<script type="application/ld+json" data-seo-jsonld="true">${jsonLdPayload}</script>`,
@@ -181,9 +181,6 @@ async function run() {
           "wouter",
           "framer-motion",
           "lucide-react",
-          "sonner",
-          "@radix-ui/react-tooltip",
-          "next-themes",
           "gsap",
           "three",
         ],

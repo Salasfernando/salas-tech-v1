@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { articles } from "@/lib/articles";
 import {
@@ -38,13 +39,17 @@ export default function NotesArchive() {
 
   const visibleArticles = filterArticles(articles, activeFilter);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Notas técnicas — Salas Tech",
-    url: `${siteUrl}/notas`,
-    inLanguage: "pt-BR",
-  };
+  const jsonLd = withBreadcrumbs(
+    siteUrl,
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Notas técnicas — Salas Tech",
+      url: `${siteUrl}/notas`,
+      inLanguage: "pt-BR",
+    },
+    [{ name: "Notas", path: "/notas" }],
+  );
 
   return (
     <>

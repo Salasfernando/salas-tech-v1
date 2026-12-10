@@ -1,5 +1,5 @@
 import { homeProjects, englishProjects } from "@/data/projects";
-import { CONTACT_EMAIL, WHATSAPP_PHONE } from "@/lib/contact";
+import { CONTACT_EMAIL, TELEPHONE_E164 } from "@/lib/contact";
 import { services } from "@/lib/services";
 import { englishServices } from "@/data/servicesDetail";
 
@@ -8,8 +8,6 @@ const SOCIAL_PROFILES = [
   "https://www.linkedin.com/in/salas-fernando",
   "https://www.instagram.com/salas_tech",
 ];
-
-const TELEPHONE_E164 = `+${WHATSAPP_PHONE.slice(0, 2)}-${WHATSAPP_PHONE.slice(2, 4)}-${WHATSAPP_PHONE.slice(4, 9)}-${WHATSAPP_PHONE.slice(9)}`;
 
 function buildOrganizationGraph(siteUrl: string, locale: "pt" | "en") {
   const isEn = locale === "en";
@@ -57,7 +55,7 @@ function buildOrganizationGraph(siteUrl: string, locale: "pt" | "en") {
           email: CONTACT_EMAIL,
           telephone: TELEPHONE_E164,
           availableLanguage: ["Portuguese", "English"],
-          url: `${siteUrl}/contato`,
+          url: `${siteUrl}/cartao`,
         },
       ],
       hasOfferCatalog: {
@@ -70,7 +68,8 @@ function buildOrganizationGraph(siteUrl: string, locale: "pt" | "en") {
             itemOffered: {
               "@type": "Service",
               name: service.title,
-              description: "description" in service ? service.description : service.copy,
+              description:
+                "description" in service ? service.description : service.copy,
               url: `${siteUrl}/servicos/${service.slug}`,
             },
           }),
