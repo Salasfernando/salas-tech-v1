@@ -28,6 +28,16 @@
 - [Sistemas e Operação](https://www.salastech.com.br/servicos/sistemas-e-operacao): Sistemas internos, dashboards operacionais, controle de dados e governança técnica.
 - [Automação](https://www.salastech.com.br/servicos/automacao): Integração entre sistemas, bots de atendimento com IA, triagem inteligente e redução de trabalho manual.
 
+## Pacotes de Sites Institucionais
+
+Valores de referência (faixas) para sites institucionais. Detalhes em [Sites institucionais](https://www.salastech.com.br/servicos/sites-institucionais).
+
+- **Página Única:** R$ 500 a R$ 900 · 1 página · prazo de 5 a 7 dias úteis.
+- **Essencial:** R$ 1.290 a R$ 1.890 · até 5 páginas · prazo de 7 a 12 dias úteis.
+- **Profissional:** R$ 2.490 a R$ 3.900 · 6 a 10 páginas, com SEO local · prazo de 15 a 20 dias úteis.
+- **Manutenção mensal:** básica R$ 150/mês · completa R$ 250/mês.
+- Condições: textos e fotos fornecidos pelo cliente; 2 rodadas de ajustes incluídas; domínio e hospedagem ficam na conta do cliente; pedidos fora do pacote são orçados à parte.
+
 ## Estudos de Caso e Projetos em Produção
 
 - [Plataforma de Atendimento com IA — Salas Tech](https://www.salastech.com.br/projetos/plataforma-atendimento-ia): Sistema próprio de triagem comercial, atendimento assistido por IA e operação integrada ao WhatsApp.

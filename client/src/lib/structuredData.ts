@@ -1,4 +1,5 @@
 import { homeProjects, englishProjects } from "@/data/projects";
+import { packagesFaq, sitePackages } from "@/data/packages";
 import { CONTACT_EMAIL, TELEPHONE_E164 } from "@/lib/contact";
 import { services } from "@/lib/services";
 import { englishServices } from "@/data/servicesDetail";
@@ -98,6 +99,53 @@ function buildOrganizationGraph(siteUrl: string, locale: "pt" | "en") {
   };
 }
 
+/**
+ * Catálogo dos pacotes de sites institucionais (faixas de preço em BRL).
+ * Cada pacote é um AggregateOffer com lowPrice/highPrice.
+ */
+export function buildSitePackagesCatalog(
+  siteUrl: string,
+): Record<string, unknown> {
+  return {
+    "@type": "OfferCatalog",
+    "@id": `${siteUrl}/#pacotes`,
+    name: "Pacotes de sites institucionais — Salas Tech",
+    itemListElement: sitePackages.map((pkg, index) => ({
+      "@type": "AggregateOffer",
+      position: index + 1,
+      name: pkg.name,
+      priceCurrency: "BRL",
+      lowPrice: pkg.lowPrice,
+      highPrice: pkg.highPrice,
+      description: [pkg.pages, ...pkg.extras, `Prazo: ${pkg.deadline}`].join(
+        " · ",
+      ),
+      offeredBy: { "@id": `${siteUrl}/#organization` },
+      itemOffered: {
+        "@type": "Service",
+        name: `Site institucional — ${pkg.name}`,
+        serviceType: "Site institucional",
+        url: `${siteUrl}/servicos/sites-institucionais`,
+      },
+    })),
+  };
+}
+
+/** FAQPage com as perguntas sobre os pacotes, para a página do serviço. */
+export function buildPackagesFaqPage(pageUrl: string): Record<string, unknown> {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    url: pageUrl,
+    inLanguage: "pt-BR",
+    mainEntity: packagesFaq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 export function buildHomeJsonLd(siteUrl: string): Record<string, unknown> {
   const base = buildOrganizationGraph(siteUrl, "pt");
   return {
@@ -128,6 +176,7 @@ export function buildHomeJsonLd(siteUrl: string): Record<string, unknown> {
           url: `${siteUrl}/projetos/${project.slug}`,
         })),
       },
+      buildSitePackagesCatalog(siteUrl),
     ],
   };
 }

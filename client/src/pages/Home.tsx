@@ -16,6 +16,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
 import BrandMark from "@/components/BrandMark";
+import PricingPackages from "@/components/PricingPackages";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteSideRail from "@/components/layout/SiteSideRail";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
@@ -118,6 +119,9 @@ export default function Home() {
             </a>
             <a href="#projetos" onClick={closeMenu}>
               Projetos
+            </a>
+            <a href="#pacotes" onClick={closeMenu}>
+              Pacotes
             </a>
             <a href="#sobre" onClick={closeMenu}>
               Sobre
@@ -308,9 +312,11 @@ export default function Home() {
             </div>
           </section>
 
+          <PricingPackages kicker="03 / PACOTES" source="home" />
+
           <section id="stack" className="stack-section section-pad">
             <div className="section-kicker">
-              <span>03 / CAPACIDADES TÉCNICAS</span>
+              <span>04 / CAPACIDADES TÉCNICAS</span>
               <span>
                 FERRAMENTAS COM PROPÓSITO <b>↗</b>
               </span>
@@ -362,7 +368,7 @@ export default function Home() {
 
           <section id="sobre" className="about section-pad section-light">
             <div className="section-kicker">
-              <span>04 / SOBRE A MARCA</span>
+              <span>05 / SOBRE A MARCA</span>
               <span>
                 UMA PRÁTICA PRÓXIMA E TÉCNICA <b>↗</b>
               </span>
@@ -492,7 +498,7 @@ export default function Home() {
 
           <section id="artigos" className="articles-section section-pad">
             <div className="section-kicker">
-              <span>05 / NOTAS TÉCNICAS</span>
+              <span>06 / NOTAS TÉCNICAS</span>
               <span>
                 APRENDER EM PÚBLICO <b>↗</b>
               </span>
@@ -586,7 +592,7 @@ export default function Home() {
 
           <section id="contato" className="contact-section section-pad">
             <div className="section-kicker">
-              <span>06 / CONTATO</span>
+              <span>07 / CONTATO</span>
               <span>
                 PRÓXIMO PROJETO <b>↗</b>
               </span>

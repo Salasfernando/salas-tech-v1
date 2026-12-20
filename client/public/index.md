@@ -15,6 +15,16 @@ A **Salas Tech** é uma prática independente de engenharia de software Full Sta
 - [Sistemas e operação](https://www.salastech.com.br/servicos/sistemas-e-operacao): Ferramentas, painéis e fluxos que ajudam a organizar informação, acompanhar operações e apoiar decisões.
 - [Automação](https://www.salastech.com.br/servicos/automacao): Processos e integrações para reduzir tarefas repetitivas e conectar etapas do trabalho com mais consistência.
 
+## Pacotes de Sites Institucionais
+
+Valores de referência (faixas) para sites institucionais. Detalhes em [Sites institucionais](https://www.salastech.com.br/servicos/sites-institucionais).
+
+- **Página Única:** R$ 500 a R$ 900 · 1 página · prazo de 5 a 7 dias úteis.
+- **Essencial:** R$ 1.290 a R$ 1.890 · até 5 páginas · prazo de 7 a 12 dias úteis.
+- **Profissional:** R$ 2.490 a R$ 3.900 · 6 a 10 páginas, com SEO local · prazo de 15 a 20 dias úteis.
+- **Manutenção mensal:** básica R$ 150/mês · completa R$ 250/mês.
+- Condições: textos e fotos fornecidos pelo cliente; 2 rodadas de ajustes incluídas; domínio e hospedagem ficam na conta do cliente; pedidos fora do pacote são orçados à parte.
+
 ## Projetos em Produção
 
 1. [Plataforma de Atendimento & CRM com IA](https://www.salastech.com.br/projetos/plataforma-atendimento-ia) — SaaS multi-empresa para centralizar atendimento via WhatsApp com assistentes Google Gemini, fila persistente e CRM Kanban (`Next.js · TypeScript · PostgreSQL · Prisma · Gemini AI · Evolution API · Redis`).

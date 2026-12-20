@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { Link, useRoute } from "wouter";
 import BrandLockup from "@/components/BrandLockup";
+import PricingPackages from "@/components/PricingPackages";
 import { withBreadcrumbs } from "@/lib/breadcrumbs";
 import SeoHead, { siteUrl } from "@/components/SeoHead";
 import { publishedProjects } from "@/data/projects";
@@ -9,6 +10,10 @@ import { serviceDetails, serviceSteps } from "@/data/servicesDetail";
 import { trackEvent } from "@/lib/analytics";
 import { useWhatsAppTracking } from "@/hooks/useWhatsAppTracking";
 import { services } from "@/lib/services";
+import {
+  buildPackagesFaqPage,
+  buildSitePackagesCatalog,
+} from "@/lib/structuredData";
 import NotFound from "@/pages/NotFound";
 
 const NetworkScene3D = lazy(() => import("@/components/NetworkScene3D"));
@@ -30,7 +35,10 @@ export default function ServiceDetail() {
     undefined,
     `Olá! Gostaria de conversar sobre o serviço de ${service.title} da Salas Tech.`,
   );
-  const jsonLd = withBreadcrumbs(
+  // Os pacotes com preço valem apenas para sites institucionais.
+  const showPackages = service.slug === "sites-institucionais";
+  const packagesKicker = `${relatedProjects.length > 0 ? "04" : "03"} / PACOTES`;
+  const pageJsonLd = withBreadcrumbs(
     siteUrl,
     {
       "@type": "Service",
@@ -40,12 +48,24 @@ export default function ServiceDetail() {
       url: `${siteUrl}${path}`,
       areaServed: "BR",
       provider: { "@id": `${siteUrl}/#organization` },
+      ...(showPackages
+        ? { hasOfferCatalog: buildSitePackagesCatalog(siteUrl) }
+        : {}),
     },
     [
       { name: "Serviços", path: "/#servicos" },
       { name: service.title, path },
     ],
   );
+  const jsonLd = showPackages
+    ? {
+        ...pageJsonLd,
+        "@graph": [
+          ...(pageJsonLd["@graph"] as Record<string, unknown>[]),
+          buildPackagesFaqPage(`${siteUrl}${path}`),
+        ],
+      }
+    : pageJsonLd;
 
   return (
     <>
@@ -201,6 +221,10 @@ export default function ServiceDetail() {
               ))}
             </div>
           </section>
+        )}
+
+        {showPackages && (
+          <PricingPackages kicker={packagesKicker} source="servico" />
         )}
 
         <section className="service-detail-cta section-pad">
