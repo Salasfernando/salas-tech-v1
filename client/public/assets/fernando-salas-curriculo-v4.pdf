@@ -1,21 +1,58 @@
 %PDF-1.4
+%âãÏÓ
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/Producer (pypdf)
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/Type /Catalog
+/Pages 2 0 R
+/Outlines 8 0 R
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/Type /Page
+/MediaBox [ 0 0 595.28 841.89 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 9 0 R
+/Parent 2 0 R
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
 endobj
 6 0 obj
-<< /Length 8405 >>
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+endobj
+7 0 obj
+<<
+/Length 8405
+>>
 stream
 0.043 0.098 0.173 rg
 BT /F2 19.5 Tf 42.00 801.89 Td (FERNANDO SALAS FERREIRA) Tj ET
@@ -169,17 +206,185 @@ BT /F1 8.6 Tf 507.86 140.59 Td (2017 \226 2023) Tj ET
 BT /F1 8.7 Tf 42.00 129.09 Td (UNIP \226 Universidade Paulista) Tj ET
 endstream
 endobj
+8 0 obj
+<<
+>>
+endobj
+9 0 obj
+<<
+/Length 8328
+>>
+stream
+0.043 0.098 0.173 rg
+BT /F2 19.5 Tf 42.00 801.89 Td (FERNANDO SALAS FERREIRA) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 10.2 Tf 42.00 786.89 Td (Desenvolvedor Full Stack & Automação | React.js \225 Next.js \225 TypeScript \225 Node.js \225 IA) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8.6 Tf 42.00 773.89 Td (Taguatinga, Brasília - DF \225 \(61\) 98103-3420 \225 contato@salastech.com.br \225 www.salastech.com.br) Tj ET
+0.055 0.420 0.659 rg
+BT /F1 8.6 Tf 42.00 762.39 Td (linkedin.com/in/salas-fernando \225 github.com/Salasfernando) Tj ET
+0.706 0.761 0.824 RG
+1 w 42.00 754.39 m 553.28 754.39 l S
+0.043 0.098 0.173 rg
+BT /F2 10.2 Tf 42.00 739.39 Td (RESUMO PROFISSIONAL) Tj ET
+0.796 0.835 0.882 RG
+0.7 w 42.00 734.89 m 553.28 734.89 l S
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 722.89 Td (Desenvolvedor Full Stack focado na criação de aplicações web modernas, plataformas SaaS multi-empresa, automação de) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 710.49 Td (processos e soluções de alta performance. Sólida atuação no ecossistema TypeScript / JavaScript \(React.js, Next.js,) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 698.09 Td (Node.js\), com experiência prática no desenvolvimento de sistemas de atendimento inteligente via WhatsApp e CRM,) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 685.69 Td (dashboards operacionais e plataformas institucionais. Habilidade na concepção de interfaces \(UI/UX, GSAP, Framer) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 673.29 Td (Motion, Three.js\), modelagem relacional \(PostgreSQL no Supabase, Prisma ORM\), processamento em segundo plano com) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 9 Tf 42.00 660.89 Td (filas persistentes \(Redis\), integração de IA \(Google Gemini SDK\) e deploy contínuo.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 10.2 Tf 42.00 643.49 Td (COMPETÊNCIAS TÉCNICAS) Tj ET
+0.796 0.835 0.882 RG
+0.7 w 42.00 638.99 m 553.28 638.99 l S
+0.043 0.098 0.173 rg
+BT /F2 8.9 Tf 42.00 626.99 Td (Linguagens & Front-end:) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 626.99 Td (TypeScript, JavaScript, SQL, HTML5, CSS3, React.js, Next.js \(TSX/JSX\), Tailwind CSS,) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 614.79 Td (CSS Modules.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 8.9 Tf 42.00 601.59 Td (WebGL 3D & Motion:) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 601.59 Td (Three.js \(WebGL\), GSAP \(ScrollTrigger\), Framer Motion, UI/UX Responsiva e Acessibilidade) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 589.39 Td (\(WCAG\).) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 8.9 Tf 42.00 576.19 Td (Back-end, Dados & Auth:) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 576.19 Td (Node.js, APIs REST, PostgreSQL \(Supabase\), Supabase Auth, Prisma ORM, Redis e Filas) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 563.99 Td (Persistentes.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 8.9 Tf 42.00 550.79 Td (IA, Automação & DevOps:) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 550.79 Td (Google Gemini \(@google/genai\), Evolution API \(WhatsApp\), Docker, Railway, Vercel, Node) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 166.00 538.59 Td (Test Runner, ESLint, Git.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 10.2 Tf 42.00 520.39 Td (EXPERIÊNCIA PROFISSIONAL) Tj ET
+0.796 0.835 0.882 RG
+0.7 w 42.00 515.89 m 553.28 515.89 l S
+0.043 0.098 0.173 rg
+BT /F2 9.4 Tf 42.00 503.89 Td (Proprietário / Desenvolvedor Full Stack \227 Salas Tech \(Full Stack & Automação\)) Tj ET
+0.392 0.455 0.545 rg
+BT /F1 8.6 Tf 451.18 503.89 Td (Junho de 2023 \226 Presente) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 490.89 Td (\225) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 490.89 Td (Arquitetura e desenvolvimento completo de aplicações web, sistemas SaaS multi-empresa, painéis CRM Kanban,) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 478.79 Td (dashboards de monitoramento e plataformas institucionais com React.js, Next.js, TypeScript, Node.js e Tailwind CSS.) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 464.69 Td (\225) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 464.69 Td (Modelagem de banco de dados relacionais e autenticação com PostgreSQL no Supabase, Supabase Auth, Prisma ORM e) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 452.59 Td (Redis, garantindo isolamento de dados multi-tenant e processamento assíncrono com controle de tentativas.) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 438.49 Td (\225) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 438.49 Td (Orquestração de Inteligência Artificial e mensageria corporativa utilizando Google Gemini \(@google/genai\) e Evolution) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 426.39 Td (API \(WhatsApp\) para assistentes personalizados, transcrição de áudios, leitura de imagens/documentos e transferência) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 414.29 Td (humana.) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 400.19 Td (\225) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 400.19 Td (Qualidade de código, testes automatizados \(Node.js Test Runner\), ESLint, versionamento Git/GitHub e infraestrutura) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.9 Tf 53.00 388.09 Td (em produção com Vercel, Railway e Docker.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 10.2 Tf 42.00 368.99 Td (PROJETOS EM DESTAQUE \(PORTFÓLIO\)) Tj ET
+0.796 0.835 0.882 RG
+0.7 w 42.00 364.49 m 553.28 364.49 l S
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 352.49 Td (\225) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 9 Tf 53.00 352.49 Td (Plataforma de Atendimento Inteligente via WhatsApp e CRM \(SaaS Multi-empresa & IA\)) Tj ET
+0.055 0.420 0.659 rg
+BT /F1 8.2 Tf 451.52 352.49 Td (app.salastech.com.br/login) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 340.69 Td (Sistema web para centralizar o atendimento de múltiplas empresas com assistentes Google Gemini \(@google/genai\),) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 328.89 Td (transcrição de áudios, interpretação de imagens e documentos, fila persistente \(Redis\), funil Kanban, métricas e) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 317.09 Td (campanhas \(Next.js, React, Node.js, PostgreSQL/Supabase, Prisma ORM, Evolution API, Docker, Railway e Vercel\).) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 302.29 Td (\225) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 9 Tf 53.00 302.29 Td (Salas Tech \227 Portfólio & Engenharia Digital 3D) Tj ET
+0.055 0.420 0.659 rg
+BT /F1 8.2 Tf 466.03 302.29 Td (www.salastech.com.br) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 290.49 Td (Site oficial da empresa com cenas WebGL em Three.js, transições coreografadas em GSAP e Framer Motion, catálogo de) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 278.69 Td (cases, notas técnicas e SEO estruturado.) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 263.89 Td (\225) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 9 Tf 53.00 263.89 Td (E-Tron Energy & E-Tron Monitoramento) Tj ET
+0.055 0.420 0.659 rg
+BT /F1 8.2 Tf 440.61 263.89 Td (www.etronenergy.com.br) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 252.09 Td (Plataformas web corporativas para gestão de energia solar e painel interativo de monitoramento operacional \(Next.js,) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 240.29 Td (React 19, TypeScript, Tailwind CSS e Zod\).) Tj ET
+0.055 0.420 0.659 rg
+BT /F2 9 Tf 44.00 225.49 Td (\225) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 9 Tf 53.00 225.49 Td (Lounge Odontologia, Unovitta & NOC Odontologia) Tj ET
+0.055 0.420 0.659 rg
+BT /F1 8.2 Tf 387.48 225.49 Td (loungeodontologia.com.br | unovitta.com.br) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 213.69 Td (Websites institucionais completos para clínicas de saúde, focados em alta performance, UI/UX, acessibilidade e captação) Tj ET
+0.200 0.255 0.333 rg
+BT /F1 8.75 Tf 53.00 201.89 Td (de clientes.) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 10.2 Tf 42.00 182.09 Td (FORMAÇÃO ACADÊMICA) Tj ET
+0.796 0.835 0.882 RG
+0.7 w 42.00 177.59 m 553.28 177.59 l S
+0.043 0.098 0.173 rg
+BT /F2 9.3 Tf 42.00 165.59 Td (Tecnólogo em Análise e Desenvolvimento de Sistemas) Tj ET
+0.392 0.455 0.545 rg
+BT /F1 8.6 Tf 432.54 165.59 Td (Em andamento \(2º Semestre\)) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8.7 Tf 42.00 154.09 Td (UNINTER \226 Centro Universitário Internacional) Tj ET
+0.043 0.098 0.173 rg
+BT /F2 9.3 Tf 42.00 140.59 Td (Bacharelado em Direito) Tj ET
+0.392 0.455 0.545 rg
+BT /F1 8.6 Tf 507.86 140.59 Td (2017 \226 2023) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 8.7 Tf 42.00 129.09 Td (UNIP \226 Universidade Paulista) Tj ET
+endstream
+endobj
 xref
-0 7
+0 10
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000257 00000 n 
-0000000354 00000 n 
-0000000456 00000 n 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000178 00000 n 
+0000000322 00000 n 
+0000000419 00000 n 
+0000000521 00000 n 
+0000008978 00000 n 
+0000008999 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/Size 10
+/Root 3 0 R
+/Info 1 0 R
+>>
 startxref
-8913
+17379
 %%EOF
