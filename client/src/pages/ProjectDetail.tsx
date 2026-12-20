@@ -36,6 +36,11 @@ export default function ProjectDetail() {
     orderedProjectKeys[(currentIdx + 1) % orderedProjectKeys.length];
   const nextProject = projectCases[nextKey];
   const path = `/projetos/${projectKey}`;
+  // Projetos cujo site saiu do ar ficam sem URL pública: o case segue
+  // documentado com as imagens, sem botões que levem a uma página inativa.
+  const liveUrl: string = project.href;
+  const previewUrl: string = project.preview;
+  const isLive = liveUrl !== "";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -63,7 +68,7 @@ export default function ProjectDetail() {
         applicationCategory: "WebApplication",
         operatingSystem: "Web",
         description: project.description,
-        url: project.href,
+        ...(isLive ? { url: liveUrl } : {}),
         ...(project.code ? { codeRepository: project.code } : {}),
         creator: { "@type": "Organization", name: "Salas Tech", url: siteUrl },
         keywords: project.stack.join(", "),
@@ -102,7 +107,8 @@ export default function ProjectDetail() {
           <section className="case-hero">
             <div>
               <p className="eyebrow">
-                <span className="status-dot" /> projeto em produção ·{" "}
+                <span className="status-dot" />{" "}
+                {isLive ? "projeto em produção" : "case documentado"} ·{" "}
                 {project.accent}
               </p>
               <h1>
@@ -111,17 +117,21 @@ export default function ProjectDetail() {
               </h1>
               <p className="case-subtitle">{project.subtitle}</p>
               <div className="case-actions">
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button--primary"
-                  onClick={() =>
-                    trackEvent("project_live_clicked", { project: projectKey })
-                  }
-                >
-                  Visitar projeto <ExternalLink size={16} />
-                </a>
+                {isLive && (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button button--primary"
+                    onClick={() =>
+                      trackEvent("project_live_clicked", {
+                        project: projectKey,
+                      })
+                    }
+                  >
+                    Visitar projeto <ExternalLink size={16} />
+                  </a>
+                )}
                 {project.code && (
                   <a
                     href={project.code}
@@ -182,28 +192,32 @@ export default function ProjectDetail() {
             <div className="case-signal-card">
               <span>04 / STATUS</span>
               <strong>
-                <i /> LIVE / PUBLIC
+                <i /> {isLive ? "LIVE / PUBLIC" : "CASE / IMAGENS"}
               </strong>
             </div>
           </div>
           <section className="case-preview reveal-up">
             <div className="case-preview-head">
               <div>
-                <span>/ preview ao vivo</span>
+                <span>{isLive ? "/ preview ao vivo" : "/ registro visual"}</span>
                 <h2>
                   O projeto em <em>contexto.</em>
                 </h2>
               </div>
-              <a
-                href={project.preview}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("project_preview_clicked", { project: projectKey })
-                }
-              >
-                abrir em nova aba <ArrowUpRight size={15} />
-              </a>
+              {isLive && (
+                <a
+                  href={previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("project_preview_clicked", {
+                      project: projectKey,
+                    })
+                  }
+                >
+                  abrir em nova aba <ArrowUpRight size={15} />
+                </a>
+              )}
             </div>
             <div className="case-preview-browser">
               <div className="preview-browser-bar">
@@ -212,33 +226,50 @@ export default function ProjectDetail() {
                   <i />
                   <i />
                 </span>
-                <small>{project.preview.replace("https://", "")}</small>
+                <small>
+                  {isLive
+                    ? previewUrl.replace("https://", "")
+                    : "captura de tela do projeto"}
+                </small>
+                {isLive && (
+                  <a
+                    href={previewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="preview-live preview-live--link"
+                  >
+                    ABRIR AO VIVO ↗
+                  </a>
+                )}
+              </div>
+              {isLive ? (
                 <a
-                  href={project.preview}
+                  className="case-preview-image-link"
+                  href={previewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="preview-live preview-live--link"
+                  onClick={() =>
+                    trackEvent("project_preview_clicked", {
+                      project: projectKey,
+                    })
+                  }
                 >
-                  ABRIR AO VIVO ↗
+                  <img
+                    src={project.previewImage}
+                    alt={`Prévia visual do site ${project.title}`}
+                  />
+                  <span>
+                    interagir com o projeto ao vivo <ArrowUpRight size={16} />
+                  </span>
                 </a>
-              </div>
-              <a
-                className="case-preview-image-link"
-                href={project.preview}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("project_preview_clicked", { project: projectKey })
-                }
-              >
-                <img
-                  src={project.previewImage}
-                  alt={`Prévia visual do site ${project.title}`}
-                />
-                <span>
-                  interagir com o projeto ao vivo <ArrowUpRight size={16} />
-                </span>
-              </a>
+              ) : (
+                <div className="case-preview-image-link case-preview-image-link--static">
+                  <img
+                    src={project.previewImage}
+                    alt={`Captura de tela do projeto ${project.title}`}
+                  />
+                </div>
+              )}
             </div>
           </section>
           <section className="case-body">
@@ -280,7 +311,10 @@ export default function ProjectDetail() {
               )}
               <span className="case-spec-divider">STATUS</span>
               <strong>
-                <Check size={14} /> Live / public project
+                <Check size={14} />{" "}
+                {isLive
+                  ? "Live / public project"
+                  : "Case documentado com imagens"}
               </strong>
             </aside>
           </section>

@@ -105,7 +105,7 @@ export function getWebMcpTools(): ModelContextTool[] {
             description: project.description,
             stack: project.stack,
             caseUrl: `${SITE_URL}/projetos/${project.slug}`,
-            liveUrl: project.href,
+            liveUrl: project.href ?? null,
           })),
         });
       },

@@ -3351,6 +3351,14 @@ html {
   opacity: 1;
   transform: translateY(0);
 }
+/* Case sem site público: apenas a captura de tela, sem efeito de link. */
+.case-preview-image-link--static:hover img {
+  transform: none;
+  filter: none;
+}
+.case-preview-image-link--static:hover::after {
+  opacity: 0.35;
+}
 @media (max-width: 620px) {
   .case-preview-image-link {
     min-height: 260px;

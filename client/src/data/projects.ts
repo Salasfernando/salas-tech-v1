@@ -6,7 +6,8 @@ export type HomeProject = {
   type: string;
   description: string;
   stack: string;
-  href: string;
+  /** URL pública do projeto. Ausente quando o site não está mais no ar. */
+  href?: string;
   tag: string;
   previewImage: string;
   previewAlt: string;
@@ -18,7 +19,8 @@ export type EnglishProject = {
   featured?: boolean;
   title: string;
   meta: string;
-  href: string;
+  /** URL pública do projeto. Ausente quando o site não está mais no ar. */
+  href?: string;
   image: string;
   alt: string;
 };
@@ -74,9 +76,9 @@ export const projectCases = {
       "Lucide React",
       "Zod",
     ],
-    href: "https://etron-energy.vercel.app",
+    href: "https://www.etronenergy.com.br",
     code: "",
-    preview: "https://etron-energy.vercel.app",
+    preview: "https://www.etronenergy.com.br",
     previewImage: "/assets/etron-energy_f8d34623.webp",
     accent: "ENERGY",
     cover: "/assets/etron-energy-cover.webp",
@@ -98,9 +100,9 @@ export const projectCases = {
       "React Hook Form",
       "Zod",
     ],
-    href: "https://etron-monitoramento.vercel.app/monitoramento",
+    href: "",
     code: "",
-    preview: "https://etron-monitoramento.vercel.app/monitoramento",
+    preview: "",
     previewImage: "/assets/etron-monitoramento_b5650d38.webp",
     accent: "MONITOR",
     cover: "/assets/etron-monitoramento-cover.webp",
@@ -124,9 +126,9 @@ export const projectCases = {
       "React Icons",
       "Zod",
     ],
-    href: "https://noc-odontologia.vercel.app",
+    href: "",
     code: "https://github.com/Salasfernando/noc-odontologia",
-    preview: "https://noc-odontologia.vercel.app",
+    preview: "",
     previewImage: "/assets/noc-odontologia-preview.webp",
     accent: "NOC",
     cover: "/assets/noc-odontologia-cover.webp",
@@ -299,7 +301,7 @@ export const homeProjects: readonly HomeProject[] = [
     description:
       "Presença digital para uma empresa de energia solar, com foco em clareza comercial, performance e confiança.",
     stack: "React · TypeScript · Tailwind CSS",
-    href: "https://etron-energy.vercel.app",
+    href: "https://www.etronenergy.com.br",
     tag: "Energia",
     previewImage: "/assets/etron-energy_f8d34623.webp",
     previewAlt: "Prévia do projeto E-Tron Energy",
@@ -325,7 +327,6 @@ export const homeProjects: readonly HomeProject[] = [
     description:
       "Experiência digital que torna serviços e confiança clínica mais fáceis de encontrar.",
     stack: "React · TypeScript · Tailwind CSS",
-    href: "https://noc-odontologia.vercel.app",
     tag: "Saúde",
     previewImage: "/assets/noc-odontologia-preview.webp",
     previewAlt: "Prévia do projeto NOC Odontologia",
@@ -338,7 +339,6 @@ export const homeProjects: readonly HomeProject[] = [
     description:
       "Interface para gestão e serviços de energia solar, aproximando operação, dados e tomada de decisão.",
     stack: "Next.js · React · TypeScript · Zod",
-    href: "https://etron-monitoramento.vercel.app/monitoramento",
     tag: "Produto",
     previewImage: "/assets/etron-monitoramento_b5650d38.webp",
     previewAlt: "Prévia do projeto E-Tron Monitoramento",
@@ -371,7 +371,7 @@ export const englishProjects: readonly EnglishProject[] = [
     slug: "etron-energy",
     title: "E-Tron Energy",
     meta: "Energy / Institutional",
-    href: "https://etron-energy.vercel.app",
+    href: "https://www.etronenergy.com.br",
     image: "/assets/etron-energy_f8d34623.webp",
     alt: "Preview of E-Tron Energy website",
   },
@@ -389,7 +389,6 @@ export const englishProjects: readonly EnglishProject[] = [
     slug: "noc-odontologia",
     title: "NOC Odontologia",
     meta: "Healthcare / Institutional",
-    href: "https://noc-odontologia.vercel.app",
     image: "/assets/noc-odontologia-preview.webp",
     alt: "Preview of NOC Odontologia website",
   },
@@ -398,7 +397,6 @@ export const englishProjects: readonly EnglishProject[] = [
     slug: "etron-monitoramento",
     title: "E-Tron Monitoring",
     meta: "Energy / Product",
-    href: "https://etron-monitoramento.vercel.app/monitoramento",
     image: "/assets/etron-monitoramento_b5650d38.webp",
     alt: "Preview of E-Tron Monitoring product",
   },

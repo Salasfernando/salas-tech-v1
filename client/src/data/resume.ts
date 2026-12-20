@@ -109,7 +109,7 @@ export const resumeProjectsPt: readonly ResumeProjectHighlight[] = [
       "Ecossistema digital para empresa de energia solar, combinando plataforma comercial de alta conversão e sistema de monitoramento operacional para gestão e tomada de decisão.",
     stack:
       "Next.js · React 19 · TypeScript · Tailwind CSS · React Hook Form · Zod",
-    liveUrl: "https://etron-monitoramento.vercel.app/monitoramento",
+    liveUrl: "https://www.etronenergy.com.br",
   },
   {
     index: "03",
@@ -145,7 +145,7 @@ export const resumeProjectsEn: readonly ResumeProjectHighlight[] = [
       "Digital ecosystem for a solar energy company combining a high-conversion commercial website with an operational monitoring interface for management and decision-making.",
     stack:
       "Next.js · React 19 · TypeScript · Tailwind CSS · React Hook Form · Zod",
-    liveUrl: "https://etron-monitoramento.vercel.app/monitoramento",
+    liveUrl: "https://www.etronenergy.com.br",
   },
   {
     index: "03",

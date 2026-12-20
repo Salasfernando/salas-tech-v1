@@ -244,45 +244,72 @@ export default function EnglishHome() {
               </p>
             </div>
             <div className="projects-list">
-              {englishProjects.map((project) => (
-                <a
-                  className={`project-row ${project.featured ? "project-row--featured" : ""}`}
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={project.title}
-                >
-                  <span className="project-index">{project.index}</span>
-                  <div className="project-main">
-                    <span className="project-tag">{project.meta}</span>
-                    <h3>{project.title}</h3>
-                    <p>Open the public project preview.</p>
-                  </div>
-                  <div className="project-preview">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      width={640}
-                      height={400}
-                      loading="lazy"
-                      decoding="async"
+              {englishProjects.map((project) => {
+                const rowClassName = `project-row ${project.featured ? "project-row--featured" : ""}`;
+                const content = (
+                  <>
+                    <span className="project-index">{project.index}</span>
+                    <div className="project-main">
+                      <span className="project-tag">{project.meta}</span>
+                      <h3>{project.title}</h3>
+                      <p>
+                        {project.href
+                          ? "Open the public project preview."
+                          : "Read the case study with project screenshots."}
+                      </p>
+                    </div>
+                    <div className="project-preview">
+                      <img
+                        src={project.image}
+                        alt={project.alt}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span
+                        className="project-preview-badge"
+                        aria-hidden="true"
+                      >
+                        <i /> {project.href ? "LIVE PREVIEW ↗" : "CASE STUDY ↗"}
+                      </span>
+                    </div>
+                    <div className="project-side">
+                      <span>{project.meta}</span>
+                      <strong>
+                        {project.href ? "LIVE PROJECT" : "CASE STUDY"}
+                      </strong>
+                      <small>
+                        {project.href ? "OPEN WEBSITE ↗" : "OPEN CASE ↗"}
+                      </small>
+                    </div>
+                    <ArrowUpRight
+                      className="project-arrow"
+                      size={22}
+                      aria-hidden="true"
                     />
-                    <span className="project-preview-badge" aria-hidden="true">
-                      <i /> LIVE PREVIEW ↗
-                    </span>
-                  </div>
-                  <div className="project-side">
-                    <span>{project.meta}</span>
-                    <strong>LIVE PROJECT</strong>
-                    <small>OPEN WEBSITE ↗</small>
-                  </div>
-                  <ArrowUpRight
-                    className="project-arrow"
-                    size={22}
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
+                  </>
+                );
+                return project.href ? (
+                  <a
+                    className={rowClassName}
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={project.title}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <Link
+                    className={rowClassName}
+                    href={`/projetos/${project.slug}`}
+                    key={project.title}
+                  >
+                    {content}
+                  </Link>
+                );
+              })}
             </div>
           </section>
 
